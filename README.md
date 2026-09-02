@@ -79,6 +79,8 @@ Claude Desktop 自动更新后界面可能恢复英文，此时重新运行安�
 
 本项目提供一个可选的 OrcaRouter 配置向导。它使用 Claude Desktop 的第三方推理（Gateway）配置，不修改中文翻译资源，也不会把 API Key 写入本仓库。
 
+仓库中的 [providers/orcarouter.json](providers/orcarouter.json) 是公开的 provider 描述：明确声明 `provider: orcarouter`、OpenAI-compatible base URL 和 `ORCAROUTER_API_KEY` 环境变量。它不包含任何真实密钥；[.env.example](.env.example) 也只是安全的配置模板。
+
 ### 配置方法
 
 1. 注册并在 [OrcaRouter](https://www.orcarouter.ai/zh-CN/built-with) 获取 API Key。
@@ -87,6 +89,8 @@ Claude Desktop 自动更新后界面可能恢复英文，此时重新运行安�
 4. 选择 `[6] 配置 OrcaRouter 第三方推理`。
 5. 按提示输入 API Key 和模型 ID；模型 ID 可用逗号分隔多个。
 6. 完全退出并重新打开 Claude Desktop。
+
+如果已在当前 PowerShell 会话设置 `ORCAROUTER_API_KEY`，向导会优先读取该变量，也可以直接交互输入。
 
 默认网关为 `https://api.orcarouter.ai`。Claude Desktop 会向其 Anthropic-compatible Messages API `https://api.orcarouter.ai/v1/messages` 发起请求；不要在 Gateway base URL 中重复填写 `/v1`。OrcaRouter 同时提供 OpenAI-compatible 和 Anthropic native API，详见其 [Anthropic native HTTP 文档](https://docs.orcarouter.ai/native-formats/anthropic)。
 

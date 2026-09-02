@@ -98,6 +98,12 @@ function Get-ApiKey {
     return $ApiKey.Trim()
   }
 
+  $environmentKey = [Environment]::GetEnvironmentVariable('ORCAROUTER_API_KEY')
+  if (-not [string]::IsNullOrWhiteSpace($environmentKey)) {
+    Write-Host 'Using ORCAROUTER_API_KEY from the environment.' -ForegroundColor DarkGray
+    return $environmentKey.Trim()
+  }
+
   Write-Host 'Enter OrcaRouter API Key (input is hidden):' -ForegroundColor Yellow
   $secureKey = Read-Host -AsSecureString
   $plainKey = ConvertTo-PlainText $secureKey
