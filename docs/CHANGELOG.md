@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Optional OrcaRouter Gateway configuration wizard (`scripts/configure-orcarouter.ps1`).
+- Main installer menu entry for configuring Claude Desktop third-party inference through OrcaRouter.
+- README instructions covering the native Anthropic Messages endpoint, model IDs, API-key handling, and rollback guidance.
+
 ## 1.5354.0.1 — 2026-05-09
 
 ### Added

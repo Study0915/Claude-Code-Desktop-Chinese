@@ -36,6 +36,7 @@
 - **主题切换**：暖色深色、清爽浅色两套主题
 - **智能安装**：自动检测 Claude 安装路径，自动申请管理员权限，支持一键静默安装
 - **安全备份**：安装前自动备份原始文件，卸载时一键恢复
+- **OrcaRouter 适配**：可从入口菜单配置 OrcaRouter 第三方推理，使用 OpenAI / Anthropic 兼容网关
 
 ---
 
@@ -71,6 +72,29 @@
 ## 更新补丁
 
 Claude Desktop 自动更新后界面可能恢复英文，此时重新运行安装脚本即可。
+
+---
+
+## OrcaRouter 适配
+
+本项目提供一个可选的 OrcaRouter 配置向导。它使用 Claude Desktop 的第三方推理（Gateway）配置，不修改中文翻译资源，也不会把 API Key 写入本仓库。
+
+### 配置方法
+
+1. 注册并在 [OrcaRouter](https://www.orcarouter.ai/zh-CN/built-with) 获取 API Key。
+2. 完全退出 Claude Desktop（包括系统托盘）。
+3. 右键 `claude-zh-cn.bat`，选择“以管理员身份运行”。
+4. 选择 `[6] 配置 OrcaRouter 第三方推理`。
+5. 按提示输入 API Key 和模型 ID；模型 ID 可用逗号分隔多个。
+6. 完全退出并重新打开 Claude Desktop。
+
+默认网关为 `https://api.orcarouter.ai`。Claude Desktop 会向其 Anthropic-compatible Messages API `https://api.orcarouter.ai/v1/messages` 发起请求；不要在 Gateway base URL 中重复填写 `/v1`。OrcaRouter 同时提供 OpenAI-compatible 和 Anthropic native API，详见其 [Anthropic native HTTP 文档](https://docs.orcarouter.ai/native-formats/anthropic)。
+
+默认模型为 `anthropic/claude-sonnet-4.6`。如需使用 OrcaRouter 控制台中列出的其他模型或自动路由，请在向导中输入对应的模型 ID，例如 `orcarouter/auto`（以 OrcaRouter 当前模型列表为准）。
+
+API Key 只写入本机 Claude Desktop 的第三方配置文件，并在修改前备份到 `%LOCALAPPDATA%\Claude-zh-CN-official-backup\orcarouter\`；请勿将该文件提交到 Git 或分享给他人。
+
+如需切回官方 Claude，请在 Claude Desktop 的第三方推理设置中停用 OrcaRouter，或将 `%LOCALAPPDATA%\Claude-3p\claude_desktop_config.json`（实际路径以安装类型为准）中的 `deploymentMode` 改回 `1p`，然后重启 Claude Desktop。
 
 ---
 
@@ -157,6 +181,7 @@ An unofficial Chinese (Simplified) language pack for Claude Desktop on Windows.
 - **Theme Switching**: Warm-dark and Cool-light themes
 - **Smart Installation**: Auto-detects Claude path, auto-elevates admin rights, supports silent install
 - **Safe Backup**: Automatic backup before patching, one-click restore on uninstall
+- **OrcaRouter Integration**: Optional Gateway setup for OrcaRouter's OpenAI/Anthropic-compatible API
 
 ### Installation
 
@@ -164,6 +189,10 @@ An unofficial Chinese (Simplified) language pack for Claude Desktop on Windows.
 2. Right-click `claude-zh-cn.bat` → Run as administrator
 3. Select `[1]` to install
 4. Restart Claude Desktop
+
+### OrcaRouter setup
+
+Run `claude-zh-cn.bat` as administrator and select `[6] Configure OrcaRouter third-party inference`. The wizard stores the API key only in Claude Desktop's local third-party configuration and backs up the previous configuration before changing it.
 
 ### License
 

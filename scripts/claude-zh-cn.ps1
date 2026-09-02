@@ -435,6 +435,7 @@ function Show-Menu {
   Write-Host '  [3] 手动指定 Claude app 目录' -ForegroundColor White
   Write-Host '  [4] 刷新状态' -ForegroundColor White
   Write-Host '  [5] 启动系统托盘监视器' -ForegroundColor White
+  Write-Host '  [6] 配置 OrcaRouter 第三方推理' -ForegroundColor White
   Write-Host '  [0] 退出' -ForegroundColor White
   Write-Host ''
 }
@@ -504,6 +505,17 @@ while ($true) {
         Write-OK '托盘监视器已在后台启动。'
       } else {
         Write-Err '托盘脚本未找到。'
+      }
+      Write-Host ''
+      Read-Host '按 Enter 返回菜单'
+    }
+    '6' {
+      Write-Host ''
+      $orcarouterScript = Join-Path $scriptDir 'configure-orcarouter.ps1'
+      if (Test-Path $orcarouterScript) {
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $orcarouterScript
+      } else {
+        Write-Err 'OrcaRouter 配置脚本未找到。'
       }
       Write-Host ''
       Read-Host '按 Enter 返回菜单'
